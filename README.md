@@ -4,7 +4,7 @@
 
 Two borrowers have each applied for one loan and listed one reference. What could a model learn by looking one step further?
 
-[Open the worked example](reference_network.ipynb) · [Run it locally](#run-the-example)
+**[Read the original competition notebook in English](competition.ipynb)** · [Open the four-loan example](reference_network.ipynb) · [Run it locally](#run-the-example)
 
 ## The idea that failed
 
@@ -36,6 +36,12 @@ In this fictional network, Ari and Cia look identical if we count only their own
 Our confusion matrix showed that the classifier missed many fraud cases. A competition ranking alone cannot tell a review team where to set its threshold.
 
 I would rebuild the graph as it existed at each application date, hold out later applications, and compare a borrower-only model against one with network features. At the same daily review capacity, how many additional confirmed cases would the second model catch? A shared reference alone is weak evidence, especially for relatives.
+
+## Reading the submission
+
+[competition.ipynb](competition.ipynb) preserves the team’s training and evaluation code, with English explanations and saved plots. Start at §2.2 for the connectivity test, §4.2.3 for breadth-first search or §6.2 for model limitations.
+
+To rerun it, use a separate working directory with the competition files in `data/` and an empty `plswork/` directory. Run `import seaborn as sns` before the first density plot. The original notebook imports it later and writes a new `requirements.txt` during export. The dataset and trained model are separate from this repository.
 
 ## Run the example
 
